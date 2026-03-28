@@ -1,5 +1,14 @@
-﻿# Read-only importer: builds a single multilevel effects table from Cochrane Pairwise .rda files
-in_path <- "C:/Users/user/OneDrive - NHS/Documents/Pairwise70/data"
+# Read-only importer: builds a single multilevel effects table from Cochrane Pairwise .rda files
+# Data directory can be overridden via environment variable COCHRANE_PAIRWISE_DIR
+
+in_path <- Sys.getenv("COCHRANE_PAIRWISE_DIR", unset = "")
+if (!nzchar(in_path)) {
+  in_path <- "C:/Users/user/OneDrive - NHS/Documents/Pairwise70/data"
+}
+if (!dir.exists(in_path)) {
+  stop(sprintf("Input path not found: %s. Set COCHRANE_PAIRWISE_DIR to your Pairwise .rda folder.", in_path))
+}
+
 out_dir <- file.path("inst","extdata")
 dir.create(out_dir, showWarnings = FALSE, recursive = TRUE)
 
@@ -14,6 +23,19 @@ pick <- function(df, cands) { h <- intersect(cands, names(df)); if (length(h)) d
 
 rows <- list()
 rda_files <- list.files(in_path, pattern="\\.rda$", full.names=TRUE)
+
+# Write a simple manifest for provenance
+manifest <- data.frame(
+  file = basename(rda_files),
+  full_path = rda_files,
+  size_bytes = file.info(rda_files)$size,
+  mtime = as.character(file.info(rda_files)$mtime),
+  md5 = as.character(tools::md5sum(rda_files)),
+  stringsAsFactors = FALSE
+)
+utils::write.csv(manifest, file.path(out_dir, "source_manifest.csv"), row.names = FALSE)
+cat("Wrote", file.path(out_dir, "source_manifest.csv"), "\n")
+
 for (f in rda_files) {
   e <- new.env(parent=emptyenv()); try(load(f, envir=e), silent=TRUE)
   nms <- ls(e); if (!length(nms)) next
@@ -120,3 +142,4 @@ cat("Wrote", file.path(out_dir, "mlm_effects.csv"), "\n")
 catg <- aggregate(list(n_effects = mlm$TE), by = list(review_id = mlm$review_id, analysis_id = mlm$analysis_id), FUN = length)
 utils::write.csv(catg, file.path(out_dir, "catalogue.csv"), row.names = FALSE)
 cat("Wrote", file.path(out_dir, "catalogue.csv"), "\n")
+
