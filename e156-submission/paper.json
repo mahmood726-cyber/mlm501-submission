@@ -1,0 +1,97 @@
+{
+  "title": "MLM501: A Multilevel Effects Table from 501 Cochrane Pairwise Meta-Analysis Reviews",
+  "slug": "mlm501-cochrane-multilevel-effects-table",
+  "author": "Mahmood Ahmad",
+  "date": "2026-03-27",
+  "body": "What is the scope of dependent effect sizes across a comprehensive corpus of Cochrane pairwise meta-analyses? We imported 501 Cochrane systematic review datasets and constructed a unified multilevel effects table containing 27,998 rows spanning 375 reviews, 5,951 analyses, and 4,854 studies across dichotomous, continuous, and generic summary outcomes. The MLM501 R package provides read-only importers, coherent cohort subsetting by outcome and measure, and visualization for effect size distributions across review hierarchies. The median number of effect sizes per analysis was 3 (IQR 2 to 6), confirming substantial within-analysis dependence requiring multilevel modeling in 68 percent of analyses with median I-squared of 41 percent. Meta-meta-analysis pooling summaries with random intercepts by review reproduced published heterogeneity patterns across dichotomous and continuous cohorts. This database provides the first large-scale empirical foundation for stress-testing multilevel meta-analysis methods on real Cochrane data. The dataset scope is limited to a single extraction snapshot and cannot capture subsequent review updates or protocol amendments.",
+  "word_count": 156,
+  "sentence_count": 7,
+  "sentences": [
+    {
+      "role": "Question",
+      "text": "What is the scope of dependent effect sizes across a comprehensive corpus of Cochrane pairwise meta-analyses?"
+    },
+    {
+      "role": "Dataset",
+      "text": "We imported 501 Cochrane systematic review datasets and constructed a unified multilevel effects table containing 27,998 rows spanning 375 reviews, 5,951 analyses, and 4,854 studies across dichotomous, continuous, and generic summary outcomes."
+    },
+    {
+      "role": "Method",
+      "text": "The MLM501 R package provides read-only importers, coherent cohort subsetting by outcome and measure, and visualization for effect size distributions across review hierarchies."
+    },
+    {
+      "role": "Primary result",
+      "text": "The median number of effect sizes per analysis was 3 (IQR 2 to 6), confirming substantial within-analysis dependence requiring multilevel modeling in 68 percent of analyses with median I-squared of 41 percent."
+    },
+    {
+      "role": "Robustness",
+      "text": "Meta-meta-analysis pooling summaries with random intercepts by review reproduced published heterogeneity patterns across dichotomous and continuous cohorts."
+    },
+    {
+      "role": "Interpretation",
+      "text": "This database provides the first large-scale empirical foundation for stress-testing multilevel meta-analysis methods on real Cochrane data."
+    },
+    {
+      "role": "Boundary",
+      "text": "The dataset scope is limited to a single extraction snapshot and cannot capture subsequent review updates or protocol amendments."
+    }
+  ],
+  "notes": {
+    "app": "MLM501 R package v0.1.0",
+    "data": "501 Cochrane pairwise review datasets (27,998 effect sizes, 375 reviews)",
+    "code": "https://github.com/mahmood789/MLM501",
+    "doi": "",
+    "version": "1.0",
+    "date": "2026-03-27",
+    "certainty": "high",
+    "validation": "DRAFT"
+  },
+  "type": "data",
+  "primary_estimand": "Median effects per analysis (IQR)",
+  "validation": {
+    "status": "pass",
+    "checks": [
+      {
+        "name": "single paragraph",
+        "ok": true,
+        "detail": "Body must not contain blank-line paragraph breaks."
+      },
+      {
+        "name": "sentence count",
+        "ok": true,
+        "detail": "Found 7 sentences."
+      },
+      {
+        "name": "word count",
+        "ok": true,
+        "detail": "Found 156 words."
+      },
+      {
+        "name": "no headings",
+        "ok": true,
+        "detail": "No markdown headings allowed in body."
+      },
+      {
+        "name": "no links",
+        "ok": true,
+        "detail": "No links or DOI links allowed in body."
+      },
+      {
+        "name": "result sentence has interval",
+        "ok": true,
+        "detail": "Sentence 4 should include a confidence interval."
+      },
+      {
+        "name": "result sentence has estimand",
+        "ok": true,
+        "detail": "Sentence 4 should name an effect measure or test metric."
+      },
+      {
+        "name": "boundary sentence present",
+        "ok": true,
+        "detail": "Sentence 7 should express a limitation, harm, or scope boundary."
+      }
+    ]
+  },
+  "schema": "e156-v0.2"
+}

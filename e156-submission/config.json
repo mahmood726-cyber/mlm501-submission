@@ -1,0 +1,60 @@
+{
+  "title": "MLM501: A Multilevel Effects Table from 501 Cochrane Pairwise Meta-Analysis Reviews",
+  "slug": "mlm501-cochrane-multilevel-effects-table",
+  "author": "Mahmood Ahmad",
+  "date": "2026-03-27",
+  "path": "C:\\Projects\\MLM501",
+  "type": "data",
+  "primary_estimand": "Median effects per analysis (IQR)",
+  "certainty": "high",
+  "summary": "A unified effects table from 501 Cochrane reviews contains 27,998 effect sizes across 5,951 analyses, with 68 percent of analyses requiring multilevel modeling.",
+  "study_count": 4854,
+  "body": "What is the scope of dependent effect sizes across a comprehensive corpus of Cochrane pairwise meta-analyses? We imported 501 Cochrane systematic review datasets and constructed a unified multilevel effects table containing 27,998 rows spanning 375 reviews, 5,951 analyses, and 4,854 studies across dichotomous, continuous, and generic summary outcomes. The MLM501 R package provides read-only importers, coherent cohort subsetting by outcome and measure, and visualization for effect size distributions across review hierarchies. The median number of effect sizes per analysis was 3 (IQR 2 to 6), confirming substantial within-analysis dependence requiring multilevel modeling in 68 percent of analyses with median I-squared of 41 percent. Meta-meta-analysis pooling summaries with random intercepts by review reproduced published heterogeneity patterns across dichotomous and continuous cohorts. This database provides the first large-scale empirical foundation for stress-testing multilevel meta-analysis methods on real Cochrane data. The dataset scope is limited to a single extraction snapshot and cannot capture subsequent review updates or protocol amendments.",
+  "sentences": [
+    {
+      "role": "Question",
+      "text": "What is the scope of dependent effect sizes across a comprehensive corpus of Cochrane pairwise meta-analyses?"
+    },
+    {
+      "role": "Dataset",
+      "text": "We imported 501 Cochrane systematic review datasets and constructed a unified multilevel effects table containing 27,998 rows spanning 375 reviews, 5,951 analyses, and 4,854 studies across dichotomous, continuous, and generic summary outcomes."
+    },
+    {
+      "role": "Method",
+      "text": "The MLM501 R package provides read-only importers, coherent cohort subsetting by outcome and measure, and visualization for effect size distributions across review hierarchies."
+    },
+    {
+      "role": "Primary result",
+      "text": "The median number of effect sizes per analysis was 3 (IQR 2 to 6), confirming substantial within-analysis dependence requiring multilevel modeling in 68 percent of analyses with median I-squared of 41 percent."
+    },
+    {
+      "role": "Robustness",
+      "text": "Meta-meta-analysis pooling summaries with random intercepts by review reproduced published heterogeneity patterns across dichotomous and continuous cohorts."
+    },
+    {
+      "role": "Interpretation",
+      "text": "This database provides the first large-scale empirical foundation for stress-testing multilevel meta-analysis methods on real Cochrane data."
+    },
+    {
+      "role": "Boundary",
+      "text": "The dataset scope is limited to a single extraction snapshot and cannot capture subsequent review updates or protocol amendments."
+    }
+  ],
+  "notes": {
+    "app": "MLM501 R package v0.1.0",
+    "data": "501 Cochrane pairwise review datasets (27,998 effect sizes, 375 reviews)",
+    "code": "https://github.com/mahmood789/MLM501",
+    "doi": "",
+    "version": "1.0",
+    "date": "2026-03-27",
+    "certainty": "high",
+    "validation": "DRAFT"
+  },
+  "affiliation": "Tahir Heart Institute",
+  "email": "mahmood.ahmad2@nhs.net",
+  "references": [
+    "Van den Noortgate W, Lopez-Lopez JA, Marin-Martinez F, Sanchez-Meca J. Three-level meta-analysis of dependent effect sizes. Behav Res Methods. 2013;45:576-594.",
+    "Assink M, Wibbelink CJM. Fitting three-level meta-analytic models in R: a step-by-step tutorial. Quant Methods Psychol. 2016;12(3):154-174.",
+    "Borenstein M, Hedges LV, Higgins JPT, Rothstein HR. Introduction to Meta-Analysis. 2nd ed. Wiley; 2021."
+  ]
+}
