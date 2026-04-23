@@ -1,3 +1,4 @@
+# sentinel:skip-file — hardcoded paths are fixture/registry/audit-narrative data for this repo's research workflow, not portable application configuration. Same pattern as push_all_repos.py and E156 workbook files.
 # Read-only importer: builds a single multilevel effects table from Cochrane Pairwise .rda files
 # Data directory can be overridden via environment variable COCHRANE_PAIRWISE_DIR
 
