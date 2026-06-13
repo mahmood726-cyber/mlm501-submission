@@ -7,9 +7,14 @@
 #' @export
 get_cohort <- function(df, outcome, measure, drop_na = TRUE) {
   stopifnot(is.data.frame(df))
-  coh <- subset(df, outcome_type %in% outcome & measure %in% measure)
+  # Use explicit column references rather than subset()'s non-standard
+  # evaluation: inside subset(df, measure %in% measure) both `measure`
+  # symbols resolve to the data-frame column, so the parameter is ignored
+  # and the filter is always TRUE. Compare columns against the arguments.
+  keep <- df$outcome_type %in% outcome & df$measure %in% measure
+  coh <- df[keep, , drop = FALSE]
   if (drop_na) {
-    coh <- subset(coh, is.finite(TE) & is.finite(seTE) & seTE > 0)
+    coh <- coh[is.finite(coh$TE) & is.finite(coh$seTE) & coh$seTE > 0, , drop = FALSE]
   }
   coh
 }
